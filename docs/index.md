@@ -1,8 +1,17 @@
 ---
-home: true
-heroImage: ./assets/img/logo.png
-actionText: 开始阅读 →
-actionLink: /dataStructure/
+layout: home
+
+hero:
+  name: cloudSay
+  text: personal blog
+  image:
+    src: /assets/img/logo.png
+    alt: cloudSay
+  actions:
+    - theme: brand
+      text: 开始阅读 →
+      link: /dataStructure/
+
 features:
   - title: 小程序专题
     details: 小程序登录、图片导出、工程化及持续集成。
@@ -16,5 +25,4 @@ features:
     details: 常见算法解题指南和典型算法的JavaScript实现。
   - title: JavaScript专题
     details: 常见JavaScript项目应用中的技巧，如节流防抖等。
-footer: MIT Licensed | Copyright © 2019-present cloundSay
 ---
