@@ -65,9 +65,7 @@ function defineReactive(obj, key, val) {
     {{name}}
 </div>
 ```
-::: v-pre
-在解析如上模板代码时，遇到 `{{name}}` 就会给属性 `name` 添加发布订阅。
-:::
+在解析如上模板代码时，遇到 <code v-pre>{{name}}</code> 就会给属性 <code v-pre>name</code> 添加发布订阅。
 
 ```js
 // 通过 Dep 解耦
@@ -113,7 +111,7 @@ class Watcher {
 }
 var data = { name: 'yck' }
 observe(data)
-// 模拟解析到 `{{name}}` 触发的操作
+// 模拟解析到 <code v-pre>{{name}}</code> 触发的操作
 new Watcher(data, 'name', update)
 // update Dom innerText
 data.name = 'yyy' 

@@ -1,10 +1,14 @@
 ---
 { "title": "EventEmitter" }
 ---
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
 
 ## 观察者模式
 
-<img :src="$withBase('/观察者模式.png')" alt="观察者模式">
+<img :src="withBase('/观察者模式.png')" alt="观察者模式">
 
 这就类似我们在微信平台订阅了公众号 , 当它有新的文章发表后，就会推送给我们所有订阅的人。
 

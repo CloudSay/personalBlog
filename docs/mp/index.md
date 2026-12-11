@@ -1159,7 +1159,7 @@ wepy和mpvue我都开发过完整小程序的体验下，我觉得wepy的坑更�
 - 7.如何建立小程序和vue生命周期映射关系，能在小程序生命周期中触发vue生命周期
 
 
-**[platform/mp的目录结构]((https://github.com/Meituan-Dianping/mpvue/tree/master/src/platforms/mp))**
+**[platform/mp的目录结构](https://github.com/Meituan-Dianping/mpvue/tree/master/src/platforms/mp)**
 ```
 .
 ├── compiler //解决问题1，mpvue-template-compiler源码部分
@@ -1705,7 +1705,7 @@ compileToWxml.call(this, compiled, html)
 **以上解答了问题1、2**
 
 #### runtime
-[目录结构]((https://github.com/Meituan-Dianping/mpvue/tree/master/src/platforms/mp/runtime))
+[目录结构](https://github.com/Meituan-Dianping/mpvue/tree/master/src/platforms/mp/runtime)
 
 ```
 .
