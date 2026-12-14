@@ -1,11 +1,37 @@
 import { defineConfig } from 'vitepress'
 
+const siteUrl = 'https://cloudsay.github.io'
+const baseUrl = '/personalBlog/'
+const defaultDescription =
+  'cloudSay 的个人技术博客：前端工程、数据结构与算法、小程序以及 AI 应用实践。'
+
 export default defineConfig({
   lang: 'zh-CN',
-  base: '/personalBlog/',
+  base: baseUrl,
   title: 'cloudSay',
-  description: 'personal blog',
-  head: [['link', { rel: 'icon', href: '/personalBlog/favicon.ico' }]],
+  description: defaultDescription,
+  sitemap: { hostname: siteUrl + baseUrl },
+  head: [
+    ['link', { rel: 'icon', href: baseUrl + 'favicon.ico' }],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:site_name', content: 'cloudSay' }],
+    ['meta', { property: 'og:image', content: siteUrl + baseUrl + 'assets/img/logo.png' }],
+    ['meta', { name: 'twitter:card', content: 'summary' }],
+  ],
+  transformHead({ pageData }) {
+    const relPath = pageData.relativePath
+      .replace(/(^|\/)index\.md$/, '$1')
+      .replace(/\.md$/, '.html')
+    const pageUrl = siteUrl + baseUrl + relPath
+    const title = pageData.title
+    const description = pageData.description || defaultDescription
+    return [
+      ['link', { rel: 'canonical', href: pageUrl }],
+      ['meta', { property: 'og:title', content: title ? `${title} | cloudSay` : 'cloudSay' }],
+      ['meta', { property: 'og:description', content: description }],
+      ['meta', { property: 'og:url', content: pageUrl }],
+    ]
+  },
   themeConfig: {
     logo: '/assets/img/logo.png',
     nav: [
@@ -25,7 +51,20 @@ export default defineConfig({
       { text: 'AI', link: '/AI/' },
     ],
     sidebar: {
-      '/AI/': ['/AI/'],
+      '/AI/': [
+        {
+          text: 'AI',
+          items: [
+            '/AI/',
+            '/AI/transformer',
+            '/AI/llm-inference',
+            '/AI/prompt-engineering',
+            '/AI/rag',
+            '/AI/agent',
+            '/AI/ai-coding',
+          ],
+        },
+      ],
       '/frontend/': [
         {
           text: '前端',

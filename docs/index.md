@@ -25,4 +25,6 @@ features:
     details: 常见算法解题指南和典型算法的JavaScript实现。
   - title: JavaScript专题
     details: 常见JavaScript项目应用中的技巧，如节流防抖等。
+  - title: AI 专题
+    details: 大模型原理与推理参数、提示工程、RAG、Agent 与 AI 辅助编程实践。
 ---

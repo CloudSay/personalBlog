@@ -3,6 +3,9 @@ on: # 触发条件
   # 每当 push 到 master 分支时触发部署
   push:
     branches: [master]
+  # PR 阶段只构建校验，不部署
+  pull_request:
+    branches: [master]
   # 是否手动触发部署
   workflow_dispatch:
 
@@ -38,6 +41,7 @@ jobs:
       # 查看 workflow 的文档来获取更多信息
       # @see https://github.com/CloudSay/personalBlog
       - name: Deploy to GitHub Pages
+        if: github.event_name == 'push'
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           # 部署到 gh-pages 分支
